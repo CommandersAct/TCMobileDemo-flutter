@@ -105,16 +105,20 @@ class _MyHomePageState extends State<MyHomePage> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                buildRedButton('set TCUser custom vals', () => {setTCUserCustomValues()} ),
+                buildRedButton('Accept All Consent', consent.acceptAllConsent ),
+                buildRedButton('Refuse all consent', consent.refuseAllConsent ),
+                buildRedButton('Show Privacy Center', consent.showPrivacyCenter ),
+
                 buildRedButton('Enable logging', () => {TCDebug().setDebugLevel(TCLogLevel.TCLogLevel_Verbose)} ),
                 buildRedButton('Disable logging', () => {TCDebug().setDebugLevel(TCLogLevel.TCLogLevel_None)} ),
-                buildTextButton('BreakPoint', breakpoint),
+
+                buildTextButton('PageViewEvent', () => {serverside.execute(MockEvents.makeMockTCPageViewEvent())}),
+
                 buildTextButton('addPermanentData', () => {serverside.addPermanentData("permanant_data_key", "permanant_value")}),
                 buildTextButton('enableRunningInBackground', () => {serverside.enableRunningInBackground()}),
                 buildTextButton('getPermanentData', () async => {print(" *- permanant data = ${await serverside.getPermanentData("permanant_data_key")}")}),
                 buildTextButton('removePermanentData', () async => {print(" *- removed data = ${await serverside.removePermanentData("permanant_data_key")}")}),
                 buildTextButton('addAdvertisingID', () => {serverside.addAdvertisingID()}),
-                buildTextButton('PageViewEvent', () => {serverside.execute(MockEvents.makeMockTCPageViewEvent())}),
                 buildTextButton('TCPurchaseEvent', () => {serverside.execute(MockEvents.makeMockTCPurchaseEvent())}),
                 buildTextButton('TCAddShippingInfoEvent', () => {serverside.execute(MockEvents.makeTCAddShippingInfoEvent())}),
                 buildTextButton('TCAddPaymentInfoEvent', () => {serverside.execute(MockEvents.makeMockTCAddPaymentInfoEvent())}),
@@ -136,9 +140,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
 
                 //TCConsent
-                buildRedButton('Accept All Consent', consent.acceptAllConsent ),
-                buildRedButton('Refuse all consent', consent.refuseAllConsent ),
-                buildRedButton('Show Privacy Center', consent.showPrivacyCenter ),
+                buildRedButton('set TCUser custom vals', () => {setTCUserCustomValues()} ),
                 buildRedButton('Call use AC String',() {consent.useACString(true);} ),
                 buildRedButton('Init with Custom Privacy Center',() {consent.initWithCustomPCM(SITE_ID, PRIVACY_ID);} ),
                 buildRedButton('Use custom Publisher restrictions',() {consent.useCustomPublisherRestrictions();} ),
