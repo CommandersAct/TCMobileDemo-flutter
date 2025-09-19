@@ -7,7 +7,7 @@ import FirebaseCore
 import FirebaseAnalytics
 import tc_consent_plugin
 
-@UIApplicationMain
+@main
 @objc class AppDelegate: FlutterAppDelegate, TCFirebaseConsentDelegate, TCFirebaseAnalyticsDelegate {
 
     override func application(

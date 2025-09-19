@@ -4,7 +4,6 @@ import 'package:tc_serverside_plugin/events/TCAddToCartEvent.dart';
 import 'package:tc_serverside_plugin/events/TCAddToWishlistEvent.dart';
 import 'package:tc_serverside_plugin/events/TCBeginCheckoutEvent.dart';
 import 'package:tc_serverside_plugin/events/TCCustomEvent.dart';
-import 'package:tc_serverside_plugin/events/TCEvent.dart';
 import 'package:tc_serverside_plugin/events/TCGenerateLeadEvent.dart';
 import 'package:tc_serverside_plugin/events/TCItem.dart';
 import 'package:tc_serverside_plugin/events/TCLoginEvent.dart';

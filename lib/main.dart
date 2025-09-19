@@ -4,7 +4,6 @@ import 'package:tc_serverside_plugin/tc_serverside.dart';
 import 'package:tc_consent_plugin/tc_consent.dart';
 import 'package:tccore_plugin/TCUser.dart';
 import 'package:tccore_plugin/TCDebug.dart';
-import 'package:tc_serverside_plugin/TCDevice.dart';
 
 void main() {
   runApp(const MyApp());
@@ -109,6 +108,8 @@ class _MyHomePageState extends State<MyHomePage> {
                 buildRedButton('Refuse all consent', consent.refuseAllConsent ),
                 buildRedButton('Show Privacy Center', consent.showPrivacyCenter ),
 
+                buildRedButton('disable back button', consent.deactivateAndroidBackButton ),
+
                 buildRedButton('Enable logging', () => {TCDebug().setDebugLevel(TCLogLevel.TCLogLevel_Verbose)} ),
                 buildRedButton('Disable logging', () => {TCDebug().setDebugLevel(TCLogLevel.TCLogLevel_None)} ),
 
@@ -158,7 +159,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 buildRedButton('setLanguage',() {consent.setLanguage("fr");}),
                 buildRedButton('getConsentAsJson',() async {
                   var savedConsent = await consent.getConsentAsJson();
-                  print("savedconsent = ${savedConsent}");
+                  print("savedconsent = $savedConsent");
                 })
 
               ],
@@ -191,7 +192,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 minimumSize: const Size.fromHeight(50)),
             onPressed: () {f();},
             child: Text(
-              label, style: TextStyle(fontSize: 24),
+              label, style: const TextStyle(fontSize: 24),
               textAlign: TextAlign.center,
 
             )));
@@ -207,7 +208,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 minimumSize: const Size.fromHeight(50)),
             onPressed: () {f();},
             child: Text(
-              label, style: TextStyle(fontSize: 24),
+              label, style: const TextStyle(fontSize: 24),
               textAlign: TextAlign.center,
 
             )));
