@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:my_app/MockEvents.dart';
 import 'package:tc_serverside_plugin/tc_serverside.dart';
-import 'package:tc_consent_plugin/tc_consent.dart';
 import 'package:tccore_plugin/TCUser.dart';
 import 'package:tccore_plugin/TCDebug.dart';
 
@@ -55,23 +54,21 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   int _counter = 0;
   TCServerside serverside = TCServerside();
-  TCConsent consent = TCConsent();
 
   var SITE_ID = 3311;
   var PRIVACY_ID = 72;
-  var mockConsent = {"PRIVACY_CAT_10007": "1", "PRIVACY_CAT_31": "0", "PRIVACY_CAT_10014": "0", "PRIVACY_VEN_2": "0", "PRIVACY_CAT_10019": "0", "PRIVACY_VEN_1": "1"};
+  var mockConsent = {"PRIVACY_CAT_1" : "1","PRIVACY_CAT_2": "1", "PRIVACY_CAT_3": "0", "PRIVACY_CAT_10014": "0", "PRIVACY_CAT_10015": "2"};
 
-  void setTCUserCustomValues()
-  {
-    TCUser().addAdditionalProperty("custom_key", "custom_value");
-    TCUser().addAdditionalPropertyWithIntValue("custom_int_key", 31);
-  }
   @override
   void initState() {
     super.initState();
     TCDebug().setDebugLevel(TCLogLevel.TCLogLevel_Assert);
-    serverside.initServerSide(3311, "sourceKey");
-    consent.setSiteIDPrivacyID(3311, 07);
+ 
+    TCUser().addAdditionalProperty("custom_key", "custom_value");
+    TCUser().addAdditionalPropertyWithIntValue("custom_int_key", 31);
+    TCUser().consent_categories = mockConsent;
+
+   serverside.initServerSide(3311, "sourceKey");
   }
   void _incrementCounter() {
     setState(() {
@@ -104,11 +101,6 @@ class _MyHomePageState extends State<MyHomePage> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                buildRedButton('Accept All Consent', consent.acceptAllConsent ),
-                buildRedButton('Refuse all consent', consent.refuseAllConsent ),
-                buildRedButton('Show Privacy Center', consent.showPrivacyCenter ),
-
-                buildRedButton('disable back button', consent.deactivateAndroidBackButton ),
 
                 buildRedButton('Enable logging', () => {TCDebug().setDebugLevel(TCLogLevel.TCLogLevel_Verbose)} ),
                 buildRedButton('Disable logging', () => {TCDebug().setDebugLevel(TCLogLevel.TCLogLevel_None)} ),
@@ -119,6 +111,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 buildTextButton('enableRunningInBackground', () => {serverside.enableRunningInBackground()}),
                 buildTextButton('getPermanentData', () async => {print(" *- permanant data = ${await serverside.getPermanentData("permanant_data_key")}")}),
                 buildTextButton('removePermanentData', () async => {print(" *- removed data = ${await serverside.removePermanentData("permanant_data_key")}")}),
+                buildTextButton('addAdvertisingID', () => {serverside.enableServerSide()}),
                 buildTextButton('addAdvertisingID', () => {serverside.addAdvertisingID()}),
                 buildTextButton('TCPurchaseEvent', () => {serverside.execute(MockEvents.makeMockTCPurchaseEvent())}),
                 buildTextButton('TCAddShippingInfoEvent', () => {serverside.execute(MockEvents.makeTCAddShippingInfoEvent())}),
@@ -139,28 +132,6 @@ class _MyHomePageState extends State<MyHomePage> {
                 buildTextButton('TCSelectItemEvent', () => {serverside.execute(MockEvents.makeMockTCSelectItemEvent())}),
                 buildTextButton('TCViewItemListEvent', () => {serverside.execute(MockEvents.makeMockTCViewItemListEvent())}),
 
-
-                //TCConsent
-                buildRedButton('set TCUser custom vals', () => {setTCUserCustomValues()} ),
-                buildRedButton('Call use AC String',() {consent.useACString(true);} ),
-                buildRedButton('Init with Custom Privacy Center',() {consent.initWithCustomPCM(SITE_ID, PRIVACY_ID);} ),
-                buildRedButton('Use custom Publisher restrictions',() {consent.useCustomPublisherRestrictions();} ),
-                buildRedButton('Set Consent Duration',() {consent.setConsentDuration(6);} ),
-                buildRedButton('saveConsentFromPopUp',() {consent.saveConsentFromPopUp(mockConsent);}),
-                buildRedButton('saveConsent',() {consent.saveConsent(mockConsent);}),
-                buildRedButton('saveConsentFromConsentSourceWithPrivacyAction',() {consent.saveConsentFromConsentSourceWithPrivacyAction(mockConsent, ETCConsentSource.popUp, ETCConsentAction.save);}),
-                buildRedButton('statEnterPCToVendorScreen',consent.statEnterPCToVendorScreen),
-                buildRedButton('statShowVendorScreen',consent.statShowVendorScreen),
-                buildRedButton('statViewPrivacyPoliciesFromPrivacyCenter',consent.statViewPrivacyPoliciesFromPrivacyCenter),
-                buildRedButton('statViewPrivacyCenter',consent.statViewPrivacyCenter),
-                buildRedButton('statViewBanner',consent.statViewBanner),
-                buildRedButton('resetSavedConsent',consent.resetSavedConsent),
-                buildRedButton('statViewPrivacyPoliciesFromBanner',consent.statViewPrivacyPoliciesFromBanner),
-                buildRedButton('setLanguage',() {consent.setLanguage("fr");}),
-                buildRedButton('getConsentAsJson',() async {
-                  var savedConsent = await consent.getConsentAsJson();
-                  print("savedconsent = $savedConsent");
-                })
 
               ],
             ),

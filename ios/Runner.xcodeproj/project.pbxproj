@@ -18,7 +18,6 @@
 		EB04D16A29CC8EC10065025F /* vendor-list.json in Resources */ = {isa = PBXBuildFile; fileRef = EB04D16629CC8EC10065025F /* vendor-list.json */; };
 		EB04D16B29CC8EC10065025F /* google-atp-list.json in Resources */ = {isa = PBXBuildFile; fileRef = EB04D16729CC8EC10065025F /* google-atp-list.json */; };
 		EB04D16C29CC8EC10065025F /* privacy.json in Resources */ = {isa = PBXBuildFile; fileRef = EB04D16829CC8EC10065025F /* privacy.json */; };
-		EBD4861D2E1435E0009DF500 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = EBD4861C2E1435E0009DF500 /* FirebaseAnalytics */; };
 		EBD4861F2E143A11009DF500 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = EBD4861E2E143A11009DF500 /* GoogleService-Info.plist */; };
 /* End PBXBuildFile section */
 
@@ -52,7 +51,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				EBD4861D2E1435E0009DF500 /* FirebaseAnalytics in Frameworks */,
 				4CF824DB4C4032AEBC485A27 /* Pods_Runner.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -176,9 +174,6 @@
 				Base,
 			);
 			mainGroup = 97C146E51CF9000F007C117D;
-			packageReferences = (
-				EBD4861B2E1435E0009DF500 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
-			);
 			productRefGroup = 97C146EF1CF9000F007C117D /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -560,25 +555,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-		EBD4861B2E1435E0009DF500 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 11.15.0;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		EBD4861C2E1435E0009DF500 /* FirebaseAnalytics */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = EBD4861B2E1435E0009DF500 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAnalytics;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 97C146E61CF9000F007C117D /* Project object */;
 }
