@@ -62,7 +62,7 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   void initState() {
     super.initState();
-    TCDebug().setDebugLevel(TCLogLevel.TCLogLevel_Assert);
+    TCDebug().setDebugLevel(TCLogLevel.TCLogLevel_Verbose);
  
     TCUser().addAdditionalProperty("custom_key", "custom_value");
     TCUser().addAdditionalPropertyWithIntValue("custom_int_key", 31);
