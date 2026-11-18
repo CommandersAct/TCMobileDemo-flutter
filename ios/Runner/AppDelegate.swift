@@ -8,17 +8,20 @@ import FirebaseAnalytics
 import tc_consent_plugin
 
 @main
-@objc class AppDelegate: FlutterAppDelegate, TCFirebaseConsentDelegate, TCFirebaseAnalyticsDelegate {
+@objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate, TCFirebaseConsentDelegate, TCFirebaseAnalyticsDelegate {
 
     override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
     ) -> Bool {
-        GeneratedPluginRegistrant.register(with: self)
         FirebaseApp.configure()
         return super.application(application, didFinishLaunchingWithOptions: launchOptions)
     }
 
+    func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
+      GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    }
+    
     func firebaseConsentChanged(_ firebaseConsent: [String : NSNumber]!)
     {
         if let analytics_storage_consent = firebaseConsent["analytics_storage"]?.boolValue{
