@@ -36,12 +36,12 @@ dependencies:
   tc_serverside_plugin:
     git:
       url: https://github.com/CommandersAct/tcserverside-flutter-plugin.git
-      ref: 1.3.0-beta.8
+      ref: 1.3.0
 
   tc_consent_plugin:
     git:
       url: https://github.com/CommandersAct/tcconsent-flutter-plugin.git
-      ref: 1.6.0-beta.39-iab
+      ref: 1.6.0-iab
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -50,7 +50,7 @@ dependencies:
   tccore_plugin:
     git:
       url: https://github.com/CommandersAct/tccore_plugin.git
-      ref: 1.4.0-beta.15
+      ref: 1.4.0
 
 dev_dependencies:
   flutter_test:
